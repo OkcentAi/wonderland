@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1d14">
+<title>Лера в Стране Чудес</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6ecd9; --paper2: #efe0c4; --ink: #2b1d14; --brown: #6b4226; --muted: #8a6a50;
+    --red: #a4343a; --gold: #c9973f; --line: #d8c09c;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background: var(--ink); color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; line-height: 1.45;
+    min-height: 100vh;
+  }
+  #app {
+    max-width: 520px; margin: 0 auto; min-height: 100vh;
+    background:
+      radial-gradient(ellipse at top, rgba(255,255,255,.5), transparent 60%),
+      repeating-linear-gradient(0deg, transparent 0 3px, rgba(107,66,38,.025) 3px 4px),
+      var(--paper);
+    box-shadow: 0 0 60px rgba(0,0,0,.5);
+  }
+  .page { padding: 20px 18px 48px; animation: fadein .5s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } }
+  h1, h2, h3 { font-weight: 700; color: var(--brown); line-height: 1.15; margin: .3em 0; }
+  h2 { font-size: 30px; }
+  p { margin: .6em 0; }
+  .center { text-align: center; }
+  .muted { color: var(--muted); font-size: 16px; }
+  .script { font-family: "Marck Script", cursive; }
+
+  .bar {
+    position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 18px; background: var(--ink); color: var(--paper);
+  }
+  .brand { font-family: "Marck Script", cursive; font-size: 22px; }
+  .purse { font-weight: 700; color: var(--gold); font-size: 18px; }
+
+  .btn {
+    display: block; width: 100%; margin: 14px 0 0; padding: 14px 18px; border: 0; border-radius: 14px;
+    background: var(--brown); color: var(--paper); font: 700 19px "Cormorant Garamond", serif; cursor: pointer;
+    box-shadow: 0 3px 0 #3d2516;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #3d2516; }
+  .btn.big { font-size: 22px; padding: 16px; }
+  .btn.gold { background: linear-gradient(#d9aa52, #b07f2c); color: var(--ink); box-shadow: 0 3px 0 #7d5a1d; }
+  .btn.ghost { background: transparent; color: var(--brown); box-shadow: none; border: 1.5px solid var(--line); }
+
+  /* Пролог */
+  .intro { text-align: center; padding-top: 36px; }
+  .intro h1 { font-family: "Marck Script", cursive; font-size: 58px; font-weight: 400; color: var(--red); }
+  .intro h1 span { font-size: 34px; color: var(--brown); }
+  .intro p { text-align: left; }
+  .suits { letter-spacing: 14px; color: var(--red); font-size: 22px; }
+  .rabbit { font-size: 64px; margin: 6px 0; animation: hop 1.6s ease-in-out infinite; }
+  @keyframes hop { 50% { transform: translateY(-10px) rotate(-4deg); } }
+  .scroll {
+    text-align: left; margin: 18px 0; padding: 14px 16px; border: 1.5px dashed var(--line); border-radius: 12px;
+    background: rgba(255,255,255,.35); font-size: 17px;
+  }
+  .scroll p { margin: .4em 0; }
+
+  /* Карта */
+  .progress { height: 10px; border-radius: 6px; background: var(--paper2); overflow: hidden; margin-top: 10px; }
+  .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width .6s; }
+  .chaps { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .chap {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; text-align: left;
+    border: 1.5px solid var(--line); background: rgba(255,255,255,.45); color: var(--ink); font: inherit; cursor: pointer;
+  }
+  .chap .num {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--paper2); font-weight: 700; color: var(--brown);
+  }
+  .chap .info { flex: 1; display: flex; flex-direction: column; }
+  .chap .info b { font-size: 20px; }
+  .chap small { color: var(--muted); font-size: 15px; }
+  .chap em { font-style: normal; font-size: 15px; color: var(--brown); }
+  .chap code { font-size: 13px; color: var(--red); }
+  .chap .who { font-size: 30px; }
+  .chap.done { background: rgba(201,151,63,.14); border-color: var(--gold); }
+  .chap.done .num { background: var(--gold); color: #fff; }
+  .chap.next { border: 2px solid var(--red); animation: glow 2s ease-in-out infinite; }
+  .chap.next em { color: var(--red); font-weight: 700; }
+  .chap.next .num { background: var(--red); color: #fff; }
+  .chap.open { border-color: var(--brown); }
+  .chap.locked { opacity: .45; cursor: default; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 5px rgba(164,52,58,.15); } }
+
+  /* Ввод слова */
+  .sheet-bg { position: fixed; inset: 0; z-index: 20; background: rgba(43,29,20,.6); display: flex; align-items: flex-end; justify-content: center; animation: fadein .25s; }
+  .sheet { width: 100%; max-width: 520px; background: var(--paper); border-radius: 22px 22px 0 0; padding: 22px 20px 30px; text-align: center; }
+  .playing-card {
+    width: 110px; height: 154px; margin: 0 auto 8px; border-radius: 10px; background: #fff; border: 1px solid var(--line);
+    display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.2); transform: rotate(-4deg);
+  }
+  .playing-card span { font-size: 22px; font-weight: 700; color: var(--red); }
+  input {
+    width: 100%; margin-top: 12px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line);
+    background: #fffaf0; font: 500 20px "Cormorant Garamond", serif; color: var(--ink); text-align: center;
+  }
+  input:focus { outline: 2px solid var(--gold); }
+
+  /* Глава */
+  .back { border: 0; background: none; color: var(--brown); font: 700 17px "Cormorant Garamond", serif; padding: 0; cursor: pointer; }
+  .eyebrow { margin: 10px 0 0; color: var(--red); font-size: 15px; letter-spacing: .5px; text-transform: uppercase; }
+  .char { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; }
+  .char span { font-size: 54px; animation: hop 2.4s ease-in-out infinite; }
+  .char b { font-family: "Marck Script", cursive; font-size: 26px; color: var(--brown); font-weight: 400; }
+  .story p:first-child::first-letter { font-family: "Marck Script", cursive; font-size: 2.6em; float: left; line-height: .9; margin: 4px 6px 0 0; color: var(--red); }
+
+  .puzzle { margin-top: 10px; }
+  .task { font-size: 23px; font-weight: 700; text-align: center; margin: 10px 0 14px; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #fffaf0; font: 500 19px "Cormorant Garamond", serif;
+    color: var(--ink); text-align: left; cursor: pointer;
+  }
+  .opt.right { background: #e3efd6; border-color: #6c8f4e; }
+  .opt.wrong { background: #f3d9d4; border-color: var(--red); opacity: .6; }
+  .timer { height: 8px; border-radius: 6px; background: var(--paper2); overflow: hidden; }
+  .timer i { display: block; height: 100%; width: 100%; background: var(--red); }
+
+  .built { min-height: 20px; padding-left: 26px; margin: 8px 0 12px; }
+  .built li { padding: 6px 0; border-bottom: 1px dashed var(--line); animation: fadein .3s; }
+  .pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chip {
+    padding: 10px 14px; border-radius: 22px; border: 1.5px solid var(--brown); background: #fffaf0;
+    font: 600 17px "Cormorant Garamond", serif; color: var(--ink); cursor: pointer;
+  }
+
+  .pairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pcard { position: relative; aspect-ratio: 3/4; border: 0; padding: 0; background: none; perspective: 600px; cursor: pointer; }
+  .pcard span {
+    position: absolute; inset: 0; border-radius: 10px; display: grid; place-items: center; backface-visibility: hidden;
+    transition: transform .45s; overflow: hidden;
+  }
+  .pcard .back { background: repeating-linear-gradient(45deg, var(--red) 0 8px, #8e2b31 8px 16px); color: #fff; font-size: 30px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .pcard .face { background: #fffaf0; font-size: 40px; transform: rotateY(180deg); border: 2px solid var(--line); }
+  .pcard .face img { width: 100%; height: 100%; object-fit: cover; }
+  .pcard.up .back { transform: rotateY(180deg); }
+  .pcard.up .face { transform: rotateY(360deg); }
+  .pcard.ok .face { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,151,63,.4); }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 3px solid var(--brown); }
+  .tiles.solved { gap: 0; transition: gap .5s; }
+  .tile { border: 0; padding: 0; background-size: 300% 300%; cursor: pointer; position: relative; }
+  .tile small { position: absolute; left: 6px; top: 4px; font-size: 14px; color: rgba(43,29,20,.6); }
+  .tile.sel { outline: 4px solid var(--gold); outline-offset: -4px; }
+
+  .clock { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0; }
+  .dial { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .dial b { font-size: 64px; font-variant-numeric: tabular-nums; color: var(--brown); min-width: 96px; text-align: center; background: #fffaf0; border: 2px solid var(--line); border-radius: 14px; }
+  .dial button { border: 0; background: var(--paper2); color: var(--brown); width: 72px; height: 44px; border-radius: 12px; font-size: 20px; cursor: pointer; }
+  .colon { font-size: 60px; color: var(--brown); }
+
+  /* Награда */
+  .reward-coins { text-align: center; font-size: 34px; font-weight: 700; color: var(--gold); margin: 6px 0; animation: pop .6s ease; }
+  @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); } }
+  .bday { text-align: center; font-family: "Marck Script", cursive; font-size: 40px; color: var(--red); animation: pop .8s ease; }
+  .photo { position: relative; margin: 14px 0; padding: 10px 10px 34px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); transform: rotate(-1.5deg); }
+  .photo img { display: block; width: 100%; }
+  .photo .ph { display: none; }
+  .photo.empty img { display: none; }
+  .photo.empty .ph { display: grid; place-items: center; aspect-ratio: 4/3; background: var(--paper2); font-size: 70px; }
+  .photo .ph small { display: block; font-size: 15px; color: var(--muted); }
+  .letter { padding: 6px 4px; font-family: "Marck Script", cursive; font-size: 24px; line-height: 1.35; color: var(--ink); }
+  .letter .sign { text-align: right; color: var(--red); }
+  .letter.big { margin: 18px 0; padding: 18px; background: rgba(255,255,255,.5); border-radius: 14px; border: 1.5px solid var(--line); }
+
+  /* Финал */
+  .finale { text-align: center; }
+  .finale .story { text-align: left; }
+  .cards-fly { font-size: 52px; letter-spacing: 6px; color: var(--red); animation: hop 2s ease-in-out infinite; }
+  .ledger { margin: 16px 0; padding: 14px 16px; border-radius: 14px; background: #fffaf0; border: 1.5px solid var(--line); text-align: left; }
+  .ledger p { display: flex; justify-content: space-between; margin: .4em 0; }
+  .ledger .struck b { text-decoration: line-through; color: var(--red); }
+  .ledger .pardon { display: block; font-style: italic; color: var(--muted); font-size: 16px; }
+  .ledger .total { border-top: 1.5px dashed var(--line); padding-top: 8px; font-size: 22px; }
+  .ledger .total b { color: var(--gold); }
+  .prize { margin-top: 16px; padding: 22px; border-radius: 18px; background: linear-gradient(160deg, #3a2618, var(--ink)); color: var(--paper); animation: pop .8s ease; }
+  .prize h2 { color: var(--gold); font-size: 34px; }
+  .prize-icon { font-size: 70px; }
+
+  /* Уведомления */
+  .toast {
+    position: fixed; left: 50%; top: 64px; z-index: 30; transform: translateX(-50%); width: min(92vw, 480px);
+    padding: 12px 16px; border-radius: 14px; background: var(--ink); color: var(--paper); font-size: 17px; text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.3); animation: drop .3s ease; transition: opacity .4s, transform .4s;
+  }
+  .toast small { display: block; margin-top: 4px; color: var(--gold); font-size: 15px; }
+  .toast.bad { background: #5e1d22; }
+  .toast.good { background: #3d5a2a; }
+  .toast.out { opacity: 0; transform: translate(-50%, -10px); }
+  @keyframes drop { from { opacity: 0; transform: translate(-50%, -14px); } }
+  .shake { animation: shake .4s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  .confetti { position: fixed; inset: 0; z-index: 25; pointer-events: none; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="story.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
