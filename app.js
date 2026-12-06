@@ -10,7 +10,10 @@ const app = document.getElementById("app");
 if (params.has("reset")) { try { localStorage.removeItem(KEY); } catch (e) {} }
 
 let state = load();
-let view = state.started ? { name: "map" } : { name: "intro" };
+const START = new Date(S.startAt); // без часового пояса = время телефона
+const locked = () => !DEV && !state.started && Date.now() < START.getTime();
+let view = state.started ? { name: "map" } : locked() ? { name: "countdown" } : { name: "intro" };
+let cdTimer = null;
 
 function load() {
   try { return Object.assign({ started: false, unlocked: 0, done: 0, fines: 0 }, JSON.parse(localStorage.getItem(KEY))); }
@@ -50,6 +53,8 @@ function fine(hint) {
 
 function render() {
   window.scrollTo(0, 0);
+  clearInterval(cdTimer);
+  if (view.name === "countdown") return countdownView();
   if (view.name === "intro") return introView();
   if (view.name === "map") return mapView();
   if (view.name === "chapter") return chapterView();
@@ -58,6 +63,34 @@ function render() {
 
 function header() {
   return `<header class="bar"><span class="brand">🐇 Страна Чудес</span><span class="purse">🪙 ${fmt(coins())}</span></header>`;
+}
+
+function countdownView() {
+  const C = S.countdown;
+  const cell = (id, label) => `<div class="cd-cell"><b id="${id}">00</b><small>${label}</small></div>`;
+  app.innerHTML = `
+    <section class="page intro countdown">
+      <div class="suits">♥ ♠ ♦ ♣</div>
+      <h1>${esc(S.heroine)}<br><span>в Стране Чудес</span></h1>
+      <div class="rabbit">🐇⏱</div>
+      <p class="center cd-title">${esc(C.title)}</p>
+      <div class="cd">${cell("cd-d", "дней")}${cell("cd-h", "часов")}${cell("cd-m", "минут")}${cell("cd-s", "секунд")}</div>
+      <p class="center">${esc(C.text)}</p>
+      <p class="center muted">${esc(C.hint)}</p>
+      <div class="door">🚪<small>${START.toLocaleDateString("ru-RU", { day: "numeric", month: "long" })} в ${START.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}</small></div>
+    </section>`;
+  const pad = (n) => String(n).padStart(2, "0");
+  const tick = () => {
+    const left = START.getTime() - Date.now();
+    if (left <= 0) { clearInterval(cdTimer); view = { name: "intro" }; render(); confetti(120); return; }
+    const s = Math.floor(left / 1000);
+    document.getElementById("cd-d").textContent = Math.floor(s / 86400);
+    document.getElementById("cd-h").textContent = pad(Math.floor(s / 3600) % 24);
+    document.getElementById("cd-m").textContent = pad(Math.floor(s / 60) % 60);
+    document.getElementById("cd-s").textContent = pad(s % 60);
+  };
+  tick();
+  cdTimer = setInterval(tick, 1000);
 }
 
 function introView() {
