@@ -264,7 +264,13 @@ const PUZZLES = {
         else draw(src, fallback);
       });
     };
-    img.onload = () => draw(p.photo, false);
+    img.onload = () => {
+      // Обрезаем фото до квадрата по центру, чтобы кусочки не растягивались
+      const side = Math.min(img.naturalWidth, img.naturalHeight), cv = document.createElement("canvas");
+      cv.width = cv.height = Math.min(side, 900);
+      cv.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, cv.width, cv.height);
+      draw(cv.toDataURL("image/jpeg", 0.9), false);
+    };
     img.onerror = () => draw(fallbackArt(), true);
     img.src = p.photo;
   },
